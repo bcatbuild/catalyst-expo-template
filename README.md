@@ -1,56 +1,90 @@
-# Welcome to your Expo app 👋
+<p align="center">
+  <a href="https://expo.dev">
+    <img src="https://github.com" width="110" height="110" alt="Expo" />
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://bcat.website">
+    <img src="https://bcat.website" width="110" height="110" alt="Catalyst" />
+  </a>
+</p>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<h1 align="center">Catalyst — Modèle Mobile Expo</h1>
 
-## Get started
+<p align="center">
+  Dépôt officiel pour <strong><a href="https://bcat.website">Catalyst</a></strong>, conçu avec <a href="https://expo.dev">Expo</a> et React Native.
+</p>
 
-1. Install dependencies
+---
+
+## Démarrage et structure du code
+
+1. **Installer les dépendances**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Démarrer le serveur de développement**
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+- **Navigation par fichiers :** Ajoutez vos écrans dans `app/` ; chaque fichier devient une route via [Expo Router](https://expo.dev).
+- **Vider le projet :** Lancez `npm run reset-project` pour déplacer l'exemple dans `app-example/` et démarrer sur un dossier `app/` vierge.
+- **Aperçu rapide :** Ouvrez l'application dans un [Development Build](https://expo.dev), un simulateur mobile ou [Expo Go](https://expo.dev).
+- **Qualité du code :** Utilisez `npx expo lint` pour [ESLint](https://expo.dev) et configurez [TypeScript](https://expo.dev) via `tsconfig.json`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Préparation pour Catalyst
 
-## Get a fresh project
+- **Suivi Git :** Versionnez `package.json`, votre fichier de verrouillage (`package-lock.json`, `yarn.lock`, etc.) et la configuration (`app.json` ou `app.config.ts`).
+- **Compatibilité native :** Contrôlez que chaque module natif correspond aux versions de React Native, d'Expo et des SDK cibles. Les paquets limités à Expo Go peuvent échouer lors d'une compilation native.
 
-When you're ready, run:
+---
+
+## Vérification et compilation Catalyst CLI
+
+Validez la configuration puis lancez le pipeline choisi (`local` ou `actions`) depuis la racine du projet :
+
+### Android
 
 ```bash
-npm run reset-project
+catalyst check . --target android --deep
+catalyst run . --mode local --target android
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### iOS
 
-### Other setup steps
+```bash
+catalyst check . --target ios --deep
+catalyst run . --mode actions --target ios
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- L'indicateur `--deep` lance une résolution npm complète (plus longue mais plus stricte).
+- Employez uniquement le mode configuré pour votre dépôt ; une chaîne distante comme EAS n'est pas incluse par défaut.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## Variables, identifiants et signature
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **Configuration :** Déclarez les variables requises dans l'espace de build correspondant.
+- **Sécurité :** Gardez certificats, profils et clés dans les paramètres protégés du projet ou les secrets CI.
+- **Identifiants :** Alignez `package` (Android) et `bundleIdentifier` (iOS) avec vos stores et canaux de diffusion.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## Dépannage et validation
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Erreurs Metro :** Inspectez les journaux du bundler ou la sortie de la commande CLI.
+- **Erreurs natives :** Vérifiez les permissions, plugins Expo et versions de SDK cibles.
+- **Tests post-build :** Après installation de l'artefact, contrôlez les permissions, liens profonds, notifications et le lancement hors ligne.
+
+---
+
+## Documentation et liens
+
+- **Guide Catalyst Expo :** [bcat.website/docs/guides/build-expo-react-native](https://bcat.website)
+- **CLI Catalyst :** [bcat.website/docs/cli](https://bcat.website)
+- **Documentation Expo :** [docs.expo.dev](https://expo.dev)
