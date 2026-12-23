@@ -1,90 +1,136 @@
 <p align="center">
-  <a href="https://expo.dev">
-    <img src="https://github.com" width="110" height="110" alt="Expo" />
-  </a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://bcat.website">
-    <img src="https://bcat.website" width="110" height="110" alt="Catalyst" />
-  </a>
+  <a href="https://expo.dev"><img src="https://avatars.githubusercontent.com/u/12504344?s=200&v=4" width="110" height="110" alt="Expo" align="middle" /></a>
+  &nbsp;&nbsp;<img src="plus.svg" width="64" height="64" alt="+" align="middle" />&nbsp;&nbsp;
+  <a href="https://bcat.website"><img src="https://www.bcat.website/assets/catalyst-logo-X1GLchXv.png" width="110" height="110" alt="Catalyst" align="middle" /></a>
 </p>
 
 <h1 align="center">Catalyst — Modèle Mobile Expo</h1>
 
 <p align="center">
-  Dépôt officiel pour <strong><a href="https://bcat.website">Catalyst</a></strong>, conçu avec <a href="https://expo.dev">Expo</a> et React Native.
+  Modèle officiel <strong><a href="https://bcat.website">Catalyst</a></strong> pour démarrer une application avec <a href="https://expo.dev">Expo</a> et React Native.
 </p>
 
 ---
 
-## Démarrage et structure du code
+## Pourquoi un builder Expo chez Catalyst ?
 
-1. **Installer les dépendances**
+Soyons francs : reproduire un builder pour les applications Expo n'était pas l'idée la plus astucieuse de Catalyst, puisqu'Expo propose déjà ses propres outils de build.
 
-   ```bash
-   npm install
-   ```
+Mais Catalyst développe des solutions de build pour les artefacts React Native. Dans la continuité de cette activité, il nous a paru impératif de mettre aussi un builder Expo à votre disposition.
 
-2. **Démarrer le serveur de développement**
+> [!TIP]
+> **Nous recommandons d'utiliser le builder d'Expo ([EAS Build](https://docs.expo.dev/eas-build/)).**
+> Le builder Catalyst reste une alternative, avec des résultats et des scores très satisfaisants ainsi qu'un bon système de gestion des artefacts.
 
-   ```bash
-   npx expo start
-   ```
-
-- **Navigation par fichiers :** Ajoutez vos écrans dans `app/` ; chaque fichier devient une route via [Expo Router](https://expo.dev).
-- **Vider le projet :** Lancez `npm run reset-project` pour déplacer l'exemple dans `app-example/` et démarrer sur un dossier `app/` vierge.
-- **Aperçu rapide :** Ouvrez l'application dans un [Development Build](https://expo.dev), un simulateur mobile ou [Expo Go](https://expo.dev).
-- **Qualité du code :** Utilisez `npx expo lint` pour [ESLint](https://expo.dev) et configurez [TypeScript](https://expo.dev) via `tsconfig.json`.
+| Votre besoin | Choix |
+| --- | --- |
+| Compiler une application Expo, cas général | **EAS Build** (recommandé) |
+| Centraliser vos builds et artefacts React Native dans Catalyst | **Builder Catalyst** |
 
 ---
 
-## Préparation pour Catalyst
+## Démarrage rapide
 
-- **Suivi Git :** Versionnez `package.json`, votre fichier de verrouillage (`package-lock.json`, `yarn.lock`, etc.) et la configuration (`app.json` ou `app.config.ts`).
-- **Compatibilité native :** Contrôlez que chaque module natif correspond aux versions de React Native, d'Expo et des SDK cibles. Les paquets limités à Expo Go peuvent échouer lors d'une compilation native.
+**Prérequis :** Node.js (version LTS), npm et Git.
+
+```bash
+npm install
+npx expo start
+```
+
+Ouvrez ensuite l'application dans un Development Build, un émulateur, un simulateur ou Expo Go.
 
 ---
 
-## Vérification et compilation Catalyst CLI
+## Structure et commandes utiles
 
-Validez la configuration puis lancez le pipeline choisi (`local` ou `actions`) depuis la racine du projet :
+- **Écrans :** chaque fichier placé dans `app/` devient une route (Expo Router).
+- **Projet vierge :** `npm run reset-project` déplace l'exemple dans `app-example/` et crée un `app/` vide.
+- **Lint :** `npx expo lint`
+- **TypeScript :** configuration dans `tsconfig.json`.
 
-### Android
+---
+
+## Compiler avec Expo (recommandé)
+
+Il vous faut un compte [Expo](https://expo.dev).
+
+```bash
+npm install -g eas-cli
+eas login
+eas build:configure
+```
+
+Puis lancez la plateforme voulue :
+
+```bash
+eas build --platform android
+eas build --platform ios
+```
+
+Un build iOS destiné à un appareil ou à l'App Store exige un compte Apple Developer. Guide complet : [créer son premier build](https://docs.expo.dev/build/setup/).
+
+---
+
+## Compiler avec Catalyst
+
+### 1. Préparer le projet
+
+- Versionnez `package.json`, le fichier de verrouillage et `app.json` (ou `app.config.ts`).
+- Vérifiez que chaque module natif est compatible avec vos versions d'Expo, de React Native et des SDK cibles. Un paquet limité à Expo Go peut faire échouer la compilation.
+- Renseignez `package` (Android) et `bundleIdentifier` (iOS).
+
+### 2. Vérifier puis compiler
+
+Depuis la racine du projet, avec la CLI Catalyst installée :
+
+**Android (mode local)**
 
 ```bash
 catalyst check . --target android --deep
 catalyst run . --mode local --target android
 ```
 
-### iOS
+**iOS (mode GitHub Actions)**
 
 ```bash
 catalyst check . --target ios --deep
 catalyst run . --mode actions --target ios
 ```
 
-- L'indicateur `--deep` lance une résolution npm complète (plus longue mais plus stricte).
-- Employez uniquement le mode configuré pour votre dépôt ; une chaîne distante comme EAS n'est pas incluse par défaut.
+- `--deep` lance une résolution npm complète : plus lente, mais plus stricte.
+- Utilisez uniquement le mode (`local` ou `actions`) configuré pour votre dépôt.
+- Une chaîne distante comme EAS n'est pas incluse par défaut.
+
+### 3. Récupérer les artefacts
+
+Catalyst permet de télécharger les fichiers produits (APK, AAB, IPA), accompagnés d'une empreinte SHA-256 pour vérifier leur intégrité.
 
 ---
 
 ## Variables, identifiants et signature
 
-- **Configuration :** Déclarez les variables requises dans l'espace de build correspondant.
-- **Sécurité :** Gardez certificats, profils et clés dans les paramètres protégés du projet ou les secrets CI.
-- **Identifiants :** Alignez `package` (Android) et `bundleIdentifier` (iOS) avec vos stores et canaux de diffusion.
+- Déclarez les variables requises dans l'espace de build.
+- Gardez certificats, profils et clés dans les paramètres protégés ou les secrets CI, jamais dans Git.
+- Alignez les identifiants avec vos stores et canaux de diffusion.
 
 ---
 
-## Dépannage et validation
+## Dépannage
 
-- **Erreurs Metro :** Inspectez les journaux du bundler ou la sortie de la commande CLI.
-- **Erreurs natives :** Vérifiez les permissions, plugins Expo et versions de SDK cibles.
-- **Tests post-build :** Après installation de l'artefact, contrôlez les permissions, liens profonds, notifications et le lancement hors ligne.
+| Symptôme | À vérifier |
+| --- | --- |
+| Erreur Metro | Journaux du bundler ou sortie de la CLI |
+| Erreur native | Permissions, plugins Expo, versions des SDK |
+| Module introuvable ou incompatible | `npx expo install --fix` |
+
+**Après installation de l'artefact**, testez les permissions, les liens profonds, les notifications et le lancement hors ligne.
 
 ---
 
-## Documentation et liens
+## Documentation
 
-- **Guide Catalyst Expo :** [bcat.website/docs/guides/build-expo-react-native](https://bcat.website)
-- **CLI Catalyst :** [bcat.website/docs/cli](https://bcat.website)
-- **Documentation Expo :** [docs.expo.dev](https://expo.dev)
+- [Catalyst](https://bcat.website)
+- [EAS Build](https://docs.expo.dev/eas-build/)
+- [EAS CLI](https://docs.expo.dev/eas/cli/)
+- [Expo CLI](https://docs.expo.dev/more/expo-cli/)
